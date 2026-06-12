@@ -1,0 +1,77 @@
+# ─────────────────────────────────────────────
+#  SentimentLens — Central Configuration File
+#  All settings for the entire project live here
+# ─────────────────────────────────────────────
+
+project:
+  name: "SentimentLens"
+  version: "1.0.0"
+  description: "Multi-Dimensional Social Media Sentiment Intelligence System"
+
+# ── Paths ────────────────────────────────────
+paths:
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  outputs: "outputs/"
+  charts: "outputs/charts/"
+  reports: "outputs/reports/"
+  models_cache: "models/"
+
+# ── Dataset ──────────────────────────────────
+dataset:
+  name: "twitter-airline-sentiment"
+  filename: "Tweets.csv"
+  text_column: "text"
+  label_column: "airline_sentiment"
+  date_column: "tweet_created"
+  airline_column: "airline"
+
+# ── Preprocessing ────────────────────────────
+preprocessing:
+  remove_urls: true
+  remove_mentions: true
+  remove_hashtags: false        # Keep hashtags — they carry sentiment info
+  handle_emojis: "convert"     # Options: convert | remove | keep
+  remove_stopwords: true
+  lemmatize: true
+  min_text_length: 5
+  max_text_length: 512
+
+# ── Models ───────────────────────────────────
+models:
+  sentiment:
+    name: "cardiffnlp/twitter-roberta-base-sentiment-latest"
+    labels: ["Negative", "Neutral", "Positive"]
+    batch_size: 32
+
+  emotion:
+    name: "j-hartmann/emotion-english-distilroberta-base"
+    labels: ["anger", "disgust", "fear", "joy", "neutral", "sadness", "surprise"]
+    batch_size: 32
+
+  absa:
+    aspects:
+      - "price"
+      - "service"
+      - "quality"
+      - "staff"
+      - "comfort"
+      - "food"
+      - "delay"
+      - "booking"
+      - "luggage"
+      - "cleanliness"
+
+# ── Forecasting ──────────────────────────────
+forecasting:
+  forecast_days: 14
+  changepoint_prior_scale: 0.05
+  seasonality_mode: "multiplicative"
+
+# ── Dashboard ────────────────────────────────
+dashboard:
+  title: "SentimentLens — Social Media Intelligence"
+  theme: "dark"
+  default_airline: "All Airlines"
+  top_n_words: 50
+  chart_height: 400
